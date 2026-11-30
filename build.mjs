@@ -14,6 +14,7 @@ for(const [url,asset] of Object.entries(assets)){
   js=js.replaceAll('"/_next/"',JSON.stringify(base+'/_next/'));
   bytes=Buffer.from(js);
  }
+ if(asset.type.startsWith('text/html'))bytes=Buffer.from(bytes.toString().replaceAll('href="/','href="'+base+'/').replaceAll('src="/','src="'+base+'/'));
  const filename=decodeURIComponent(url.slice(1));
  write(asset.type.startsWith('text/html')?filename+'/index.html':filename,bytes);
 }
